@@ -1,0 +1,18 @@
+** Drc report for GMLAN_USB.kicad_pcb **
+** Created on 2026-11-14T16:45:52 **
+** Report includes: Errors, Warnings **
+
+** Found 0 DRC violations **
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - PTH inside courtyard
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

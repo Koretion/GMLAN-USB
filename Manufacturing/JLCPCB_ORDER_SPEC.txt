@@ -1,0 +1,66 @@
+GMLAN USB - RECOMMENDED JLCPCB ORDER SETTINGS
+
+PCB upload file: ..\Assembly\GMLAN_USB_GERBERS.zip
+PCBA BOM: ..\Assembly\GMLAN_USB_JLCPCB_BOM.csv (27 lines, 58 designators)
+PCBA placement: ..\Assembly\GMLAN_USB_JLCPCB_CPL.csv (58 designators, all TOP)
+The same three files are inside ..\GMLAN_USB_PCBA_Package.zip. Do not upload
+files from any other folder or older ZIP.
+
+JUMPERS: JP1-JP3 must be delivered CLOSED with the three jumper caps
+JPC1-JPC3 (X2541-A1NIB, LCSC C2938578) fitted after THT soldering, so the caps
+are not lost. They share the JP1-JP3 centroids in the CPL on purpose.
+
+GENERAL
+Base material: FR-4
+Layers: 4
+Board dimensions: 42.94 x 59.73 mm nominal (accept the dimensions detected from Edge.Cuts)
+Quantity: 5 for the first PCB revision; increase after validating one assembled board
+Product type: Industrial/Consumer electronics
+Different designs: 1
+Delivery format: Single PCB
+
+PCB SPECIFICATIONS
+PCB thickness: 1.6 mm
+Solder mask color: Green
+Silkscreen color: White
+Material type: FR-4 TG155
+Surface finish: ENIG, 1 microinch gold thickness if requested
+
+HIGH-SPEC OPTIONS
+Outer copper weight: 1 oz
+Inner copper weight: 0.5 oz
+Specify layer stackup: No
+Impedance control: No
+Via covering: Tented
+Via plating method: Not specified
+Minimum hole/diameter option: 0.30 mm / 0.40-0.45 mm
+Board outline tolerance: +/-0.20 mm (regular)
+Confirm production file: Yes (recommended for the first order)
+PCB marking: Remove mark / no barcode
+Electrical test: Fully flying-probe tested
+Gold fingers: No
+Castellated holes: No
+Press-fit holes: No
+Edge plating: No
+Blind slots: No
+UL marking: No
+Backdrill: No
+Humidity indicator card: No
+
+PCB REMARK - COPY THIS TEXT INTO THE ORDER FORM
+Please manufacture according to the supplied Gerber and drill files. The
+four-layer order is F.Cu / In1.Cu (primarily GND, with routed power corridors) /
+In2.Cu (primarily 3V3, with local signal/GND corridors) / B.Cu. PTH and NPTH drill files are supplied
+separately. H1 is an isolated 3.20 mm NPTH mounting hole. Do not swap the two
+inner copper layers.
+
+NOTES
+- Lead-free HASL is an acceptable lower-cost alternative to ENIG.
+- Do not select leaded HASL for this project.
+- No controlled-impedance stackup is required.
+- P1/P2 are two ordinary through-hole 1x8 female sockets. The client-supplied
+  ESP32-C3 module plugs into them and is not part of the assembly order; the
+  carrier PCB itself does not require castellated-hole processing.
+- Select PCB Assembly after the Gerber review. J1 must remain unassembled;
+  follow ..\Assembly\README_ES.md (or README_EN.md) for sourcing,
+  through-hole assembly and manual-insertion notes.

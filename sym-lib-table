@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "GMLAN_USB")(type "KiCad")(uri "${KIPRJMOD}/GMLAN_USB.kicad_sym")(options "")(descr "Local symbols for the GMLAN USB triple-CAN interface"))
+)

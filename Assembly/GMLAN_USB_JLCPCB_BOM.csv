@@ -1,0 +1,28 @@
+﻿Comment,Designator,Footprint,LCSC Part #,Manufacturer,Manufacturer Part Number,Assembly Process,Sourcing Note
+27pF C0G 50V 5%,"C1,C2,C3,C4",0603,C1656,Samsung Electro-Mechanics,CL10C270JB8NNNC,SMT,JLCPCB/LCSC library; approved replacement for unavailable C126557
+100nF X7R 50V 10% AEC-Q200,"C5,C6,C7,C8,C9,C12,C13,C14",0603,C20616238,FH,AM03B104K500NT,SMT,JLCPCB/LCSC library; checked stock 2026-10-03
+1uF X7R 25V 10% AEC-Q200,C10,0603,C76708,TDK,CGA3E1X7R1E105KT0Y0E,SMT,JLCPCB/LCSC library; checked stock 2026-10-03
+10uF X7R 10V 10% AEC-Q200,C11,0805,C3040931,Taiyo Yuden,LMK212BB7106KGHT,SMT,JLCPCB/LCSC library; checked stock 2026-10-03
+100pF C0G 100V 5% AEC-Q200,"C15,C16",0603,C126576,Murata,GCM1885C2A101JA16D,SMT,JLCPCB/LCSC library
+10uF X7R 10V 10% AEC-Q200,"C17,C18",0805,C126586,Murata,GCM21BR71A106KE22L,SMT top,JLCPCB/LCSC library
+10pF C0G 100V 5% AEC-Q200 feed-forward,C19,0603,C3855235,Walsin,MT18N100J101CT,SMT top,JLCPCB/LCSC library; verify stock before ordering
+Dual automotive CAN TVS 24V VRWM,"D1,D2",SOT-23,C3711787,Nexperia,PESD2CANFD24L-TR,SMT,JLCPCB/LCSC library; AEC-Q101; checked stock 2026-10-03
+Automotive single-line CAN TVS,D3,SOT-23,C139969,onsemi,SZNUP1105LT1G,SMT,JLCPCB/LCSC library
+40V 1A Schottky,D4,SOD-323,C36975,Nexperia,"PMEG4010BEA,115",SMT top,JLCPCB/LCSC library; approved replacement for unavailable C552898
+2-position 3.50mm screw terminal green,"J3,J4,J5",THT P=3.50mm,C415432,JILN,JL124D-35002G01,THT / wave,JLCPCB library
+2-position 2.54mm vertical pin header,"JP1,JP2,JP3",THT P=2.54mm,C3332353,Harwin,M20-9990246,THT / wave,JLCPCB library
+1x8 2.54mm vertical female socket 8.5mm high,"P1,P2",THT 1x8 P=2.54mm,C2905417,Shenzhen Kinghelm Elec,KH-2.54FH-1X8P-H8.5,THT / wave,JLCPCB library
+47uH 5% 210mA AEC-Q200,L1,B82432C 4.5x3.2mm,C3222473,TDK/EPCOS,B82432C1473J000,SMT,My Parts / Global Sourcing
+10uH 20% 810mA saturation,L2,1212 3.0x3.0mm,C703779,Murata,LQH3NPN100MMEL,SMT top,JLCPCB/LCSC library
+10k 1% 100mW AEC-Q200,"R1,R2,R3,R4,R5,R6,R13,R14",0603,C844918,Vishay,CRCW060310K0FKEA,SMT,Pre-order; public stock may vary
+2.7k 1% 100mW,R7,0603,C130234,KOA Speer,RK73H1JTTD2701F,SMT,JLCPCB/LCSC library; checked stock 2026-10-03
+5.49k 1% 100mW AEC-Q200,R8,0603,C54102278,FOJAN,FRQ0603F5491TS,SMT,JLCPCB/LCSC library; AEC-Q200
+1k 1% 100mW AEC-Q200,"R9,R10",0603,C844920,Vishay,CRCW06031K00FKEA,SMT,JLCPCB library
+866k 1% 100mW AEC-Q200,R11,0603,C3980595,Vishay,CRCW0603866KFKEA,SMT top,JLCPCB/LCSC library
+200k 1% 100mW AEC-Q200,R12,0603,C844753,Vishay,CRCW0603200KFKEA,SMT top,JLCPCB/LCSC library
+Standalone CAN controller -40 to +125C,"U1,U2",TSSOP-20,C638680,Microchip,MCP2515-E/ST,SMT,JLCPCB library
+"3.3V automotive CAN FD transceiver, +/-58V bus fault","U3,U4",SOIC-8,C34021147,Texas Instruments,TCAN3404DRQ1,SMT,JLCPCB code; pre-order or Global Sourcing if local stock is zero
+Single-wire CAN transceiver,U5,SOIC-8,C235992,onsemi,NCV7356D1R2G,SMT,JLCPCB/LCSC library
+Automotive boost converter adjusted to 6.5V,U6,SOT-23-5,C2653403,Texas Instruments,TPS61040QDBVRQ1,SMT top,JLCPCB extended library
+8MHz 18pF +/-30ppm AEC-Q200,"Y1,Y2",2-SMD 5.0x3.2mm,C6844210,ECS Inc.,ECS-80-18-30Q-VY-TR,SMT,My Parts / Global Sourcing
+"2.54mm black jumper cap, fitted CLOSED","JPC1,JPC2,JPC3",2.54mm jumper cap,C2938578,XKB Connection,X2541-A1NIB,Manual assembly after THT,"Fit on JP1, JP2 and JP3; all three delivered closed"

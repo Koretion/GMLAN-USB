@@ -1,0 +1,2 @@
+﻿Item,Quantity per PCB,Manufacturer,MPN,LCSC Part #,Install location,Required service,Default state
+2.54mm black open-top jumper cap,3,XKB Connection,X2541-A1NIB,C2938578,"JP1,JP2,JP3",Fit after THT soldering,All three fitted CLOSED (TX enabled)

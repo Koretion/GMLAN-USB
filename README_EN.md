@@ -1,0 +1,129 @@
+# GMLAN USB
+
+[Español](README_ES.md) | [English](README_EN.md)
+
+Expansion board for an **ESP32-C3 SuperMini**, intended for developing a USB interface to **HS-CAN, MS-CAN and single-wire GMLAN (SW-CAN)**.
+
+**Status: prototype package prepared; first-assembly validation is pending.**
+J1's orientation and pinout are confirmed for the ESP32-C3 SuperMini shown:
+component side visible, pins pointing down, USB-C on the left and TX jumpers on
+the right. In that position the upper row starts with `5V, GND, 3V3`, matching
+the PCB. No firmware, USB host application, vehicle profiles or DBC database is
+included. This board has no documented vehicle tests in this repository.
+
+| J1 with USB-C on the left | Pins from left to right |
+| --- | --- |
+| Upper row | `5V, GND, 3V3, GPIO4, GPIO3, GPIO2 (NC), GPIO1, GPIO0` |
+| Lower row | `GPIO5, GPIO6, GPIO7, GPIO8 (NC), GPIO9 (NC), GPIO10, GPIO20, GPIO21 (NC)` |
+
+The complete locked definition is in
+[ESP32-C3 SuperMini orientation](ESP32C3_ORIENTATION.md).
+The manufacturer cross-check, exact channel topology and remaining physical
+tests are recorded in the [Spanish hardware verification](HARDWARE_VERIFICATION_ES.md).
+
+## Board views
+
+| Top | Bottom |
+| --- | --- |
+| ![GMLAN USB top view](GMLAN_USB_Top.png) | ![GMLAN USB bottom view](GMLAN_USB_Bottom.png) |
+
+PCB renders without fitted components, not photographs of a tested assembly.
+
+## Purpose and hardware
+
+With suitable firmware, this board is intended for capturing CAN frames, forwarding them over USB and developing vehicle electronics integrations. Possible investigations include steering-wheel controls, radio, displays and vehicle status, where the messages are accessible and their encoding is known.
+
+Integration with an Android head unit such as a TS10 requires implementing the USB protocol and decoding vehicle messages. That functionality is not included.
+
+| Connection | Hardware | Scope |
+| --- | --- | --- |
+| HS-CAN, H/L | MCP2515 + TCAN3404-Q1 | Differential Classical CAN |
+| MS-CAN, H/L | Second MCP2515 + TCAN3404-Q1 | Independent differential Classical CAN channel |
+| SW-CAN, C/G | NCV7356 connected to the ESP32-C3 | Single-wire GMLAN and ground; requires CAN control on the ESP32 |
+| USB-C | ESP32-C3 SuperMini connector | Host protocol determined by firmware |
+
+The MCP2515 oscillators are **8 MHz**; firmware must use that frequency. Although the TCAN3404 transceivers support CAN FD, the MCP2515 controllers handle Classical CAN: **these channels do not support CAN FD frames**. The MS-CAN label does not guarantee compatibility with every medium-speed network; its physical layer must also match. No LIN, K-Line or automotive Ethernet interfaces are provided.
+
+U3 and U4 have both `SHDN` and `STB` tied to GND, fixing normal mode without
+depending on weak internal bias resistors. U5 is specifically the SOIC-8
+`NCV7356D1R2G`: `VBAT` (pin 5) receives 6.57 V nominal from U6 and `MODE0`/`MODE1`
+(pins 2 and 3) are driven from 3.3 V, fixing normal mode. Direct vehicle-battery
+supply and high-voltage wake-up mode are not implemented. The resistance from
+`LOAD` to `CANH` is nominally 6.49 kΩ (`R8 = 5.49 kΩ` plus `R9 = 1 kΩ`),
+as specified by onsemi. Removing `JP3` leaves `TxD` externally undriven, but
+the NCV7356's internal pull-up current source defaults it to the recessive state
+in normal mode; no additional pull-up resistor is required.
+
+The MCP2515 `INT` outputs are open-drain. R13 and R14 provide dedicated 10 kΩ
+pull-ups to 3.3 V on `HS_INT` and `MS_INT`, so both lines have a defined level
+from power-up without relying on ESP32 internal pull-ups.
+
+Component references: [Microchip MCP2515](https://www.microchip.com/en-us/product/mcp2515), [TI TCAN3404-Q1](https://www.ti.com/product/TCAN3404-Q1), [onsemi NCV7356](https://www.onsemi.com/pdf/datasheet/ncv7356-d.pdf).
+
+## Vehicle compatibility
+
+**No vehicle models are confirmed with this board.** Compatibility depends on generation, year, equipment, wiring, physical layer, bit rate and firmware. External projects identify candidates for investigation, not guaranteed support:
+
+| Model | External evidence | GMLAN USB status |
+| --- | --- | --- |
+| Opel/Vauxhall Vectra C | [arduino-gmlan](https://github.com/Afterglow/arduino-gmlan) reports SW-CAN tests using different hardware and mentions a 2003 Vectra C | Firmware adaptation and testing required |
+| Vauxhall VXR8 | The same project reports GMLAN tests using different hardware | Firmware adaptation and testing required |
+| Opel Astra H GTC | [MIKROE-4225](https://www.mikroe.com/single-wire-can-click), based on NCV7356 | Tested successfully by the author more than 20 times; validates the transceiver and this use case, but not yet the complete PCB |
+| Other Opel/Vauxhall or GM vehicles | The brand alone does not identify the network architecture | Unconfirmed; check documentation for the exact variant |
+
+The linked examples are not firmware that can be installed directly on this board. Chevrolet, Cadillac, Buick, GMC, Holden, Pontiac and Saab are not automatically supported by brand association.
+
+## Getting started
+
+1. Identify the vehicle network, physical layer, bit rate and connection point in its technical documentation. There is no universal OBD pinout here; access at the radio connector or another harness location may be required.
+2. Follow the [assembly instructions](Assembly/README_EN.md).
+3. Supply an ESP32-C3 SuperMini and plug it into P1/P2; it is excluded from the PCBA order.
+4. Develop or adapt firmware for both MCP2515 controllers, SW-CAN and USB, together with a compatible host application.
+5. Provide regulated **5 V**, a common ground and vehicle-specific wiring. **Never connect the 5V input directly to vehicle 12 V.** U6 boosts this input to a nominal 6.57 V `SW_VBAT` rail for U5. Before using SW-CAN, verify 5 V at the input and approximately 6.57 V at `SW_VBAT` under load, together with ripple and stability. The author has successfully tested the NCV7356-based MIKROE-4225 more than 20 times in an Opel Astra H GTC; that validates the transceiver/use case, not yet this complete PCB.
+6. Assembly delivers JP1/JP2/JP3 closed with the three caps fitted, so they cannot get lost and transmission is enabled on HS/MS/SW. To force receive-only mode on a bus, park its cap on a single pin.
+7. Record model, year, engine/equipment, bus, bit rate, connection point, firmware version and verified functions.
+
+No 120 Ω CAN termination resistors are fitted. Use the existing vehicle termination; provide suitable termination for a bench setup. Receiving frames does not by itself establish diagnostic, radio or steering-wheel-control compatibility.
+
+## Published structure
+
+```text
+.
+├── README.md / README_ES.md / README_EN.md
+├── ESP32C3_ORIENTATION.md
+├── HARDWARE_VERIFICATION_ES.md
+├── GMLAN_USB_Top.png
+├── GMLAN_USB_Bottom.png
+├── GMLAN_USB.kicad_sch / GMLAN_USB.kicad_pcb / GMLAN_USB.kicad_pro
+├── generate_pcba_files.py / generate_manufacturing.py
+├── compare_schematic_pcb.py / update_symbol_pin_types.py
+├── Manufacturing/  # Gerbers, drill files and order specification
+├── Assembly/       # BOM, CPL and assembly instructions
+├── Enclosure/      # M3 enclosure, editable Blender source, generator and docs
+├── .gitattributes
+└── .gitignore
+```
+
+- [Assembly](Assembly/README_EN.md): ordering, excluded parts, manual assembly and advance sourcing.
+- [Enclosure](Enclosure/README_EN.md): two-piece printable enclosure.
+
+The only canonical enclosure models are
+`Enclosure/GMLAN_USB_base_M3.stl` and
+`Enclosure/GMLAN_USB_lid_M3_insert.stl`. No legacy model aliases are retained.
+The README files in `Assembly/` are the sole current PCBA instructions; no
+parallel legacy ordering guide is kept.
+
+Publication includes the editable KiCad and Blender sources, their generation
+scripts, manufacturing deliverables, images and documentation. The `.zip`
+packages are attached to each release under Releases or can be regenerated with
+`generate_manufacturing.py`; `.gitignore` also excludes local state, caches and
+recovery copies. Firmware is not distributed.
+
+## Verification and outstanding work
+
+- Four-layer PCB, **42.94 × 59.73 × 1.60 mm**.
+- Local KiCad 10 reports dated 14 November 2026: no DRC violations or unconnected pads, and no ERC errors or warnings, with project-specific exclusions. These are design checks, not electrical or vehicle tests.
+- Assembly BOM and CPL contain **58 components**, including three jumper caps
+  installed manually over JP1–JP3; the ESP32-C3 is supplied separately.
+- Firmware, first-assembly testing and vehicle compatibility records remain outstanding.
+- **License not yet applied.**

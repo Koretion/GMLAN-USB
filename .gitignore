@@ -1,0 +1,23 @@
+# Local/editor state
+__pycache__/
+*.pyc
+*.pyo
+*.kicad_prl
+*.kicad_sch-bak
+*.kicad_pcb-bak
+~*.lck
+.history/
+
+# Blender recovery files; keep the canonical editable .blend source.
+*.blend1
+*.blend2
+
+# Operating-system/editor noise
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+
+# Generated packages; published as release assets
+/*.zip
+/Assembly/*.zip

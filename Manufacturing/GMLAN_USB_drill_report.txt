@@ -1,0 +1,27 @@
+Drill report for GMLAN_USB.kicad_pcb
+Created on 2026-11-14T16:46:05
+
+Copper Layer Stackup:
+    =============================================================
+    L1 :  F.Cu                      front
+    L2 :  In1.Cu                    in1
+    L3 :  In2.Cu                    in2
+    L4 :  B.Cu                      back
+
+
+Drill file 'GMLAN_USB-PTH.drl' contains
+    plated through holes:
+    =============================================================
+    T1  0.300mm  0.0118"  (93 holes))
+    T2  1.000mm  0.0394"  (22 holes))
+    T3  1.200mm  0.0472"  (6 holes))
+
+    Total plated holes count 121
+
+
+Drill file 'GMLAN_USB-NPTH.drl' contains
+    unplated through holes:
+    =============================================================
+    T1  3.200mm  0.1260"  (1 hole)
+
+    Total unplated holes count 1
