@@ -160,6 +160,13 @@ Referencias: [Microchip MCP2515](https://www.microchip.com/en-us/product/mcp2515
 
 Recibir tramas correctamente no demuestra por sí solo que funcionen diagnosis, radio o mandos del volante. Los informes locales de KiCad 10 del 14 de noviembre de 2026 comprueban reglas de diseño con exclusiones configuradas, no el funcionamiento físico ni la compatibilidad del software.
 
+## Proyectos relacionados
+
+- [Astra H Launcher](https://github.com/Koretion/Astra-H-Launcher): launcher Android para radios de coche, probado en una TS10 en un Opel
+  Astra H. Usa esta placa como fuente de datos del vehículo recomendada, leyendo HS-CAN, MS-CAN y
+  SW-CAN solo en escucha. Los proyectos se complementan sin depender uno del otro: la placa puede
+  usarse con otro software y el launcher también funciona sin ella.
+
 ## Apoya el proyecto
 
 GMLAN USB es gratuito y lo desarrollo en mi tiempo libre. Si te resulta útil y quieres

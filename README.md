@@ -137,6 +137,13 @@ recovery copies. Firmware is not distributed.
 - **Licenses:** hardware CERN-OHL-S-2.0, scripts GPL-3.0-or-later and documentation
   CC-BY-SA-4.0. Details in [LICENSES.md](LICENSES.md).
 
+## Related projects
+
+- [Astra H Launcher](https://github.com/Koretion/Astra-H-Launcher): Android home-screen launcher for car head units, tested on a TS10 in
+  an Opel Astra H. It uses this board as its recommended vehicle-data source, reading HS-CAN,
+  MS-CAN and SW-CAN in listen-only mode. The projects complement each other without depending on
+  each other: the board can be used with other software, and the launcher also works without it.
+
 ## Support the project
 
 GMLAN USB is free and developed in my spare time. If it is useful to you and you would like
