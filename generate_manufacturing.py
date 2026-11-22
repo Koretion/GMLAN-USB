@@ -673,6 +673,8 @@ def write_project_zip(destination: Path) -> None:
     root_files = [
         "GMLAN_USB.kicad_pcb", "GMLAN_USB.kicad_sch", "GMLAN_USB.kicad_pro",
         "GMLAN_USB.kicad_sym", "sym-lib-table",
+        "LICENSE", "LICENSES.md", "LICENSES/GPL-3.0-or-later.txt",
+        "LICENSES/CC-BY-SA-4.0.txt",
         "README.md", "README_ES.md",
         "HARDWARE_VERIFICATION_ES.md",
         "ESP32C3_ORIENTATION.md",

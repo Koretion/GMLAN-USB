@@ -53,6 +53,7 @@ Los ejemplos enlazados no son firmware directamente instalable en esta placa. No
 ```text
 .
 ├── README.md / README_ES.md / README_EN.md
+├── LICENSE / LICENSES.md / LICENSES/
 ├── ESP32C3_ORIENTATION.md
 ├── HARDWARE_VERIFICATION_ES.md
 ├── GMLAN_USB_Top.png
@@ -96,4 +97,5 @@ copias de recuperación.
 - No hay terminaciones CAN de 120 Ω integradas. Verifica alimentación, cableado y terminación del montaje.
 - Los informes locales DRC/ERC no registran infracciones con las exclusiones del proyecto; no sustituyen pruebas eléctricas ni validación en coche.
 - Pendientes: firmware, pruebas del primer ensamblado y registro de compatibilidad por vehículo.
-- **Licencia pendiente de aplicar.**
+- **Licencias:** hardware CERN-OHL-S-2.0, scripts GPL-3.0-or-later y documentación
+  CC-BY-SA-4.0. Detalle en [LICENSES.md](LICENSES.md).

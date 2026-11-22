@@ -90,6 +90,7 @@ No 120 Ω CAN termination resistors are fitted. Use the existing vehicle termina
 ```text
 .
 ├── README.md / README_ES.md / README_EN.md
+├── LICENSE / LICENSES.md / LICENSES/
 ├── ESP32C3_ORIENTATION.md
 ├── HARDWARE_VERIFICATION_ES.md
 ├── GMLAN_USB_Top.png
@@ -126,4 +127,5 @@ recovery copies. Firmware is not distributed.
 - Assembly BOM and CPL contain **58 components**, including three jumper caps
   installed manually over JP1–JP3; the ESP32-C3 is supplied separately.
 - Firmware, first-assembly testing and vehicle compatibility records remain outstanding.
-- **License not yet applied.**
+- **Licenses:** hardware CERN-OHL-S-2.0, scripts GPL-3.0-or-later and documentation
+  CC-BY-SA-4.0. Details in [LICENSES.md](LICENSES.md).
