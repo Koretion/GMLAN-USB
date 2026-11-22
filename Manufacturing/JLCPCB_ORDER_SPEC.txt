@@ -62,5 +62,5 @@ NOTES
   ESP32-C3 module plugs into them and is not part of the assembly order; the
   carrier PCB itself does not require castellated-hole processing.
 - Select PCB Assembly after the Gerber review. J1 must remain unassembled;
-  follow ..\Assembly\README_ES.md (or README_EN.md) for sourcing,
+  follow ..\Assembly\README.es.md (or README.md) for sourcing,
   through-hole assembly and manual-insertion notes.

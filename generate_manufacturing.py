@@ -675,11 +675,10 @@ def write_project_zip(destination: Path) -> None:
         "GMLAN_USB.kicad_sym", "sym-lib-table",
         "LICENSE", "LICENSES.md", "LICENSES/GPL-3.0-or-later.txt",
         "LICENSES/CC-BY-SA-4.0.txt",
-        "README.md", "README_ES.md",
+        "README.md", "README.es.md",
         "HARDWARE_VERIFICATION_ES.md",
         "ESP32C3_ORIENTATION.md",
-        "esp32-c3-supermini-pinout.png",
-        "README_EN.md", "GMLAN_USB_DRC.txt", "GMLAN_USB_ERC.txt",
+        "GMLAN_USB_DRC.txt", "GMLAN_USB_ERC.txt",
         "GMLAN_USB_Top.png", "GMLAN_USB_Bottom.png",
         "generate_manufacturing.py", "generate_pcba_files.py",
         "compare_schematic_pcb.py", "update_symbol_pin_types.py",
@@ -697,12 +696,12 @@ def write_project_zip(destination: Path) -> None:
                     archive.write(path, path.relative_to(ROOT).as_posix())
         enclosure = ROOT / "Enclosure"
         for name in (
-            "README.md", "README_ES.md", "README_EN.md",
+            "README.md", "README.es.md",
             "GMLAN_USB_base_M3.stl", "GMLAN_USB_lid_M3_insert.stl",
             "GMLAN_USB_M3_insert_drawing.png",
             "GMLAN_USB_enclosure_preview.png",
             "GMLAN_USB_enclosure.blend", "gmlan_usb_enclosure.py",
-            "generate_insert_drawing.ps1", "README_SOURCE.md",
+            "generate_insert_drawing.ps1",
         ):
             path = enclosure / name
             if path.exists():
@@ -824,8 +823,7 @@ def main() -> None:
         ASSEMBLY / "GMLAN_USB_GLOBAL_SOURCING.csv",
         ASSEMBLY / "GMLAN_USB_DNP.csv",
         ASSEMBLY / "README.md",
-        ASSEMBLY / "README_ES.md",
-        ASSEMBLY / "README_EN.md",
+        ASSEMBLY / "README.es.md",
     ]
     write_zip(ROOT / "GMLAN_USB_PCBA_Package.zip", pcba_files)
 

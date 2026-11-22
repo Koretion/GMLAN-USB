@@ -1,6 +1,13 @@
 # GMLAN USB
 
-[Documentación en español](README_ES.md) | [English documentation](README_EN.md)
+[English](README.md) · **Español**
+
+[![License](https://img.shields.io/badge/license-CERN--OHL--S--2.0%20%C2%B7%20GPL--3.0%20%C2%B7%20CC--BY--SA--4.0-blue.svg)](LICENSES.md)
+[![Status](https://img.shields.io/badge/estado-prototipo%2C%20pendiente%20de%20validar-orange.svg)](HARDWARE_VERIFICATION_ES.md)
+[![MCU](https://img.shields.io/badge/MCU-ESP32--C3%20SuperMini-E7352C.svg?logo=espressif&logoColor=white)](ESP32C3_ORIENTATION.md)
+[![Buses](https://img.shields.io/badge/buses-HS--CAN%20%C2%B7%20MS--CAN%20%C2%B7%20SW--CAN-informational.svg)](#hardware-y-l%C3%ADmites)
+[![KiCad](https://img.shields.io/badge/KiCad-10-314CB0.svg?logo=kicad&logoColor=white)](GMLAN_USB.kicad_pro)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-apoya%20el%20proyecto-FF5E5B.svg?logo=ko-fi&logoColor=white)](https://ko-fi.com/koretion)
 
 Placa de expansión para **ESP32-C3 SuperMini** destinada a desarrollar una interfaz USB con tres conexiones de vehículo: **HS-CAN, MS-CAN y GMLAN de un solo hilo (SW-CAN)**.
 
@@ -53,13 +60,13 @@ La integración con una radio como la TS10 requiere implementar el protocolo USB
 | Opel Astra H GTC | [MIKROE-4225](https://www.mikroe.com/single-wire-can-click), basado en NCV7356 | Probado por el autor más de 20 veces con funcionamiento correcto; valida el transceptor y ese caso de uso, no todavía esta PCB completa |
 | Otros Opel/Vauxhall o vehículos del grupo GM | La marca no identifica por sí sola la arquitectura de red | Sin confirmar; consultar el esquema de la variante concreta |
 
-Los ejemplos enlazados no son firmware directamente instalable en esta placa. No se garantiza compatibilidad general con Chevrolet, Cadillac, Buick, GMC, Holden, Pontiac o Saab por pertenecer a una misma familia de fabricantes. Consulta los límites eléctricos y el procedimiento de comprobación en la [guía en español](README_ES.md#compatibilidad-y-puesta-en-marcha).
+Los ejemplos enlazados no son firmware directamente instalable en esta placa. No se garantiza compatibilidad general con Chevrolet, Cadillac, Buick, GMC, Holden, Pontiac o Saab por pertenecer a una misma familia de fabricantes. Consulta los límites eléctricos y el procedimiento de comprobación en la [guía en español](README.es.md#compatibilidad-y-puesta-en-marcha).
 
 ## Contenido de la publicación
 
 ```text
 .
-├── README.md / README_ES.md / README_EN.md
+├── README.md / README.es.md
 ├── LICENSE / LICENSES.md / LICENSES/
 ├── ESP32C3_ORIENTATION.md / HARDWARE_VERIFICATION_ES.md
 ├── GMLAN_USB_Top.png
@@ -74,8 +81,8 @@ Los ejemplos enlazados no son firmware directamente instalable en esta placa. No
 └── .gitignore
 ```
 
-- [Assembly](Assembly/README_ES.md): pedido y ensamblado de la PCB.
-- [Enclosure](Enclosure/README_ES.md): fabricación de la caja.
+- [Assembly](Assembly/README.es.md): pedido y ensamblado de la PCB.
+- [Enclosure](Enclosure/README.es.md): fabricación de la caja.
 
 Los nombres canónicos de la caja son exclusivamente
 `Enclosure/GMLAN_USB_base_M3.stl` y
@@ -145,10 +152,17 @@ Referencias: [Microchip MCP2515](https://www.microchip.com/en-us/product/mcp2515
 ## Compatibilidad y puesta en marcha
 
 1. Identifica en la documentación técnica del coche el bus, su capa física, velocidad y punto de conexión. No se proporciona un pinout OBD universal; puede ser necesario acceder al conector de la radio u otro punto del mazo.
-2. Fabrica y ensambla siguiendo [Assembly](Assembly/README_ES.md).
+2. Fabrica y ensambla siguiendo [Assembly](Assembly/README.es.md).
 3. Inserta el ESP32-C3 SuperMini en P1/P2 y desarrolla o adapta el firmware para los dos MCP2515, SW-CAN y USB. Necesitas también una aplicación anfitriona compatible.
 4. Prepara alimentación regulada de 5 V, masa común y cableado específico. En banco debes proporcionar la terminación adecuada.
 5. La fabricación entrega JP1/JP2/JP3 cerrados con los tres capuchones instalados, por lo que la transmisión queda habilitada en HS/MS/SW. Retirar un puente fuerza escucha pasiva en el bus correspondiente.
 6. Registra modelo, año, motorización/equipamiento, bus, velocidad, punto de conexión, versión del firmware y funciones probadas.
 
 Recibir tramas correctamente no demuestra por sí solo que funcionen diagnosis, radio o mandos del volante. Los informes locales de KiCad 10 del 14 de noviembre de 2026 comprueban reglas de diseño con exclusiones configuradas, no el funcionamiento físico ni la compatibilidad del software.
+
+## Apoya el proyecto
+
+GMLAN USB es gratuito y lo desarrollo en mi tiempo libre. Si te resulta útil y quieres
+ayudar a que siga creciendo, puedes invitarme a un café en Ko-fi:
+
+[![Apóyame en Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/koretion)

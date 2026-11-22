@@ -9,7 +9,7 @@ This repository combines three licenses depending on the type of material.
 | --- | --- | --- |
 | Diseño de hardware: esquema, PCB y símbolos de KiCad (`GMLAN_USB.kicad_*`, `sym-lib-table`), `Manufacturing/`, BOM/CPL/DNP y demás `.csv` de `Assembly/`, informes `GMLAN_USB_DRC.txt` y `GMLAN_USB_ERC.txt`, caja (`Enclosure/*.stl`, `Enclosure/*.blend`) | CERN-OHL-S-2.0 | [LICENSE](LICENSE) |
 | Scripts y software (`*.py`, `*.ps1`) | GPL-3.0-or-later | [LICENSES/GPL-3.0-or-later.txt](LICENSES/GPL-3.0-or-later.txt) |
-| Documentación (`*.md`) e imágenes propias (`*.png` salvo la excepción indicada) | CC-BY-SA-4.0 | [LICENSES/CC-BY-SA-4.0.txt](LICENSES/CC-BY-SA-4.0.txt) |
+| Documentación (`*.md`) e imágenes propias (`*.png`) | CC-BY-SA-4.0 | [LICENSES/CC-BY-SA-4.0.txt](LICENSES/CC-BY-SA-4.0.txt) |
 
 ## Aviso de hardware abierto / Open hardware notice
 
@@ -44,10 +44,6 @@ version, WITHOUT ANY WARRANTY.
 
 ## Material de terceros / Third-party material
 
-- `esp32-c3-supermini-pinout.png`: © 2026 espboards.dev, CC BY-NC 4.0
-  (https://espboards.dev/esp32/esp32-c3-super-mini). No está cubierta por las
-  licencias anteriores y no admite uso comercial. / Not covered by the licenses
-  above; non-commercial use only.
 - Las hojas de datos y referencias de fabricantes enlazadas pertenecen a sus
   autores. / Linked manufacturer datasheets and references belong to their
   respective owners.
