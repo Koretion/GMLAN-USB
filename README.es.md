@@ -20,10 +20,11 @@ de 0,20 mm.
 ensamblado.** La orientación y el pinout de J1 están confirmados para el
 ESP32-C3 SuperMini mostrado: cara de componentes visible, pines hacia abajo,
 USB-C a la izquierda y jumpers TX a la derecha. En esa posición, la fila
-superior empieza por `5V, GND, 3V3`, coincidiendo con la placa. No incluye
-firmware ni aplicación USB. No hay pruebas documentadas de esta placa en coches
-concretos; requiere desarrollo y validación antes de utilizarla como interfaz
-funcional.
+superior empieza por `5V, GND, 3V3`, coincidiendo con la placa. Incluye
+[firmware de solo escucha](firmware/esp32c3_can_ble/README.es.md), compatible con
+[Astra H Launcher](https://github.com/Koretion/Astra-H-Launcher). Su código se ha
+probado en un Opel Astra H con el [montaje de módulos](DIY/README.es.md), que usa los mismos
+GPIO. **La PCB aún no se ha probado** en banco ni en un coche.
 
 | J1 con USB-C a la izquierda | Pines de izquierda a derecha |
 | --- | --- |
@@ -57,7 +58,7 @@ La integración con una radio como la TS10 requiere implementar el protocolo USB
 | --- | --- | --- |
 | Opel/Vauxhall Vectra C | [arduino-gmlan](https://github.com/Afterglow/arduino-gmlan) documenta pruebas de SW-CAN con otro hardware; menciona un Vectra C de 2003 | Pendiente de adaptar y probar |
 | Vauxhall VXR8 | El mismo proyecto documenta pruebas de GMLAN con otro hardware | Pendiente de adaptar y probar |
-| Opel Astra H GTC | [MIKROE-4225](https://www.mikroe.com/single-wire-can-click), basado en NCV7356 | Probado por el autor más de 20 veces con funcionamiento correcto; valida el transceptor y ese caso de uso, no todavía esta PCB completa |
+| Opel Astra H GTC | [MIKROE-4225](https://www.mikroe.com/single-wire-can-click), basado en NCV7356 | El firmware recibe los tres buses con el [montaje de módulos](DIY/README.es.md); **la PCB aún no se ha probado** |
 | Otros Opel/Vauxhall o vehículos del grupo GM | La marca no identifica por sí sola la arquitectura de red | Sin confirmar; consultar el esquema de la variante concreta |
 
 Los ejemplos enlazados no son firmware directamente instalable en esta placa. No se garantiza compatibilidad general con Chevrolet, Cadillac, Buick, GMC, Holden, Pontiac o Saab por pertenecer a una misma familia de fabricantes. Consulta los límites eléctricos y el procedimiento de comprobación en la [guía en español](README.es.md#compatibilidad-y-puesta-en-marcha).
@@ -77,12 +78,18 @@ Los ejemplos enlazados no son firmware directamente instalable en esta placa. No
 ├── Manufacturing/  # Gerbers, taladros y especificación del pedido
 ├── Assembly/       # BOM, CPL e instrucciones de ensamblado
 ├── Enclosure/      # Caja M3, fuente Blender, generador y documentación
+├── DIY/            # Montaje con módulos: manual, fotos y esquemas
+├── firmware/       # Firmware de solo escucha para ESP32-C3
+├── ORDERING_COSTS.md / ORDERING_COSTS.es.md
 ├── .gitattributes
 └── .gitignore
 ```
 
 - [Assembly](Assembly/README.es.md): pedido y ensamblado de la PCB.
 - [Enclosure](Enclosure/README.es.md): fabricación de la caja.
+- [Costes y problemas del pedido](ORDERING_COSTS.es.md): estimación del piloto, envío a España y aduanas.
+- [Montaje económico con módulos](DIY/README.es.md): manual y esquemas para construirlo sin fabricar la PCB.
+- [Firmware](firmware/esp32c3_can_ble/README.es.md): instalación, pines, comunicación y privacidad.
 
 Los nombres canónicos de la caja son exclusivamente
 `Enclosure/GMLAN_USB_base_M3.stl` y
@@ -112,8 +119,8 @@ producción en serie.
   bajo carga, además del rizado y la estabilidad.
 - No hay terminaciones CAN de 120 Ω integradas. Verifica alimentación, cableado y terminación del montaje.
 - Los informes locales DRC/ERC no registran infracciones con las exclusiones del proyecto; no sustituyen pruebas eléctricas ni validación en coche.
-- Pendientes: firmware, pruebas del primer ensamblado y registro de compatibilidad por vehículo.
-- **Licencias:** hardware CERN-OHL-S-2.0, scripts GPL-3.0-or-later y documentación
+- Pendientes: pruebas de la primera PCB y del firmware en ella, y registro de compatibilidad por vehículo.
+- **Licencias:** hardware CERN-OHL-S-2.0, firmware y scripts GPL-3.0-or-later y documentación
   CC-BY-SA-4.0. Detalle en [LICENSES.md](LICENSES.md).
 
 ## Hardware y límites
@@ -153,7 +160,7 @@ Referencias: [Microchip MCP2515](https://www.microchip.com/en-us/product/mcp2515
 
 1. Identifica en la documentación técnica del coche el bus, su capa física, velocidad y punto de conexión. No se proporciona un pinout OBD universal; puede ser necesario acceder al conector de la radio u otro punto del mazo.
 2. Fabrica y ensambla siguiendo [Assembly](Assembly/README.es.md).
-3. Inserta el ESP32-C3 SuperMini en P1/P2 y desarrolla o adapta el firmware para los dos MCP2515, SW-CAN y USB. Necesitas también una aplicación anfitriona compatible.
+3. Inserta el ESP32-C3 SuperMini en P1/P2 e instala el [firmware](firmware/esp32c3_can_ble/README.es.md). Comprueba que las velocidades coinciden con las de tu coche y usa Astra H Launcher u otro programa compatible.
 4. Prepara alimentación regulada de 5 V, masa común y cableado específico. En banco debes proporcionar la terminación adecuada.
 5. La fabricación entrega JP1/JP2/JP3 cerrados con los tres capuchones instalados, por lo que la transmisión queda habilitada en HS/MS/SW. Retirar un puente fuerza escucha pasiva en el bus correspondiente.
 6. Registra modelo, año, motorización/equipamiento, bus, velocidad, punto de conexión, versión del firmware y funciones probadas.

@@ -15,8 +15,11 @@ Expansion board for an **ESP32-C3 SuperMini**, intended for developing a USB int
 J1's orientation and pinout are confirmed for the ESP32-C3 SuperMini shown:
 component side visible, pins pointing down, USB-C on the left and TX jumpers on
 the right. In that position the upper row starts with `5V, GND, 3V3`, matching
-the PCB. No firmware, USB host application, vehicle profiles or DBC database is
-included. This board has no documented vehicle tests in this repository.
+the PCB. It includes [listen-only firmware](firmware/esp32c3_can_ble/README.md)
+compatible with [Astra H Launcher](https://github.com/Koretion/Astra-H-Launcher).
+Its code has been tested in an Opel Astra H with the [module-based build](DIY/README.md),
+which uses the same GPIOs. **The PCB has not yet been tested** on the bench or in
+a car. Vehicle profiles and a DBC database are not included.
 
 | J1 with USB-C on the left | Pins from left to right |
 | --- | --- |
@@ -75,7 +78,7 @@ Component references: [Microchip MCP2515](https://www.microchip.com/en-us/produc
 | --- | --- | --- |
 | Opel/Vauxhall Vectra C | [arduino-gmlan](https://github.com/Afterglow/arduino-gmlan) reports SW-CAN tests using different hardware and mentions a 2003 Vectra C | Firmware adaptation and testing required |
 | Vauxhall VXR8 | The same project reports GMLAN tests using different hardware | Firmware adaptation and testing required |
-| Opel Astra H GTC | [MIKROE-4225](https://www.mikroe.com/single-wire-can-click), based on NCV7356 | Tested successfully by the author more than 20 times; validates the transceiver and this use case, but not yet the complete PCB |
+| Opel Astra H GTC | [MIKROE-4225](https://www.mikroe.com/single-wire-can-click), based on NCV7356 | The firmware receives all three buses with the [module-based build](DIY/README.md); **the PCB has not been tested yet** |
 | Other Opel/Vauxhall or GM vehicles | The brand alone does not identify the network architecture | Unconfirmed; check documentation for the exact variant |
 
 The linked examples are not firmware that can be installed directly on this board. Chevrolet, Cadillac, Buick, GMC, Holden, Pontiac and Saab are not automatically supported by brand association.
@@ -85,7 +88,7 @@ The linked examples are not firmware that can be installed directly on this boar
 1. Identify the vehicle network, physical layer, bit rate and connection point in its technical documentation. There is no universal OBD pinout here; access at the radio connector or another harness location may be required.
 2. Follow the [assembly instructions](Assembly/README.md).
 3. Supply an ESP32-C3 SuperMini and plug it into P1/P2; it is excluded from the PCBA order.
-4. Develop or adapt firmware for both MCP2515 controllers, SW-CAN and USB, together with a compatible host application.
+4. Install the [firmware](firmware/esp32c3_can_ble/README.md). Check that its speeds match your car, and use Astra H Launcher or another compatible program.
 5. Provide regulated **5 V**, a common ground and vehicle-specific wiring. **Never connect the 5V input directly to vehicle 12 V.** U6 boosts this input to a nominal 6.57 V `SW_VBAT` rail for U5. Before using SW-CAN, verify 5 V at the input and approximately 6.57 V at `SW_VBAT` under load, together with ripple and stability. The author has successfully tested the NCV7356-based MIKROE-4225 more than 20 times in an Opel Astra H GTC; that validates the transceiver/use case, not yet this complete PCB.
 6. Assembly delivers JP1/JP2/JP3 closed with the three caps fitted, so they cannot get lost and transmission is enabled on HS/MS/SW. To force receive-only mode on a bus, park its cap on a single pin.
 7. Record model, year, engine/equipment, bus, bit rate, connection point, firmware version and verified functions.
@@ -108,12 +111,18 @@ No 120 Ω CAN termination resistors are fitted. Use the existing vehicle termina
 ├── Manufacturing/  # Gerbers, drill files and order specification
 ├── Assembly/       # BOM, CPL and assembly instructions
 ├── Enclosure/      # M3 enclosure, editable Blender source, generator and docs
+├── DIY/            # Module-based build: guide, photos and diagrams
+├── firmware/       # Listen-only ESP32-C3 firmware
+├── ORDERING_COSTS.md / ORDERING_COSTS.es.md
 ├── .gitattributes
 └── .gitignore
 ```
 
 - [Assembly](Assembly/README.md): ordering, excluded parts, manual assembly and advance sourcing.
 - [Enclosure](Enclosure/README.md): two-piece printable enclosure.
+- [Ordering costs and issues](ORDERING_COSTS.md): pilot estimate, shipping to Spain and customs.
+- [Low-cost build using modules](DIY/README.md): guide and diagrams for building it without the PCB.
+- [Firmware](firmware/esp32c3_can_ble/README.md): installation, pins, communication and privacy.
 
 The only canonical enclosure models are
 `Enclosure/GMLAN_USB_base_M3.stl` and
@@ -125,7 +134,7 @@ Publication includes the editable KiCad and Blender sources, their generation
 scripts, manufacturing deliverables, images and documentation. The `.zip`
 packages are attached to each release under Releases or can be regenerated with
 `generate_manufacturing.py`; `.gitignore` also excludes local state, caches and
-recovery copies. Firmware is not distributed.
+recovery copies.
 
 ## Verification and outstanding work
 
@@ -133,8 +142,8 @@ recovery copies. Firmware is not distributed.
 - Local KiCad 10 reports dated 14 November 2026: no DRC violations or unconnected pads, and no ERC errors or warnings, with project-specific exclusions. These are design checks, not electrical or vehicle tests.
 - Assembly BOM and CPL contain **58 components**, including three jumper caps
   installed manually over JP1–JP3; the ESP32-C3 is supplied separately.
-- Firmware, first-assembly testing and vehicle compatibility records remain outstanding.
-- **Licenses:** hardware CERN-OHL-S-2.0, scripts GPL-3.0-or-later and documentation
+- Testing the first PCB, testing the firmware on it, and vehicle compatibility records remain outstanding.
+- **Licenses:** hardware CERN-OHL-S-2.0, firmware and scripts GPL-3.0-or-later and documentation
   CC-BY-SA-4.0. Details in [LICENSES.md](LICENSES.md).
 
 ## Related projects
