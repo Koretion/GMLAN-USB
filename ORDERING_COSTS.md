@@ -64,8 +64,8 @@ extra.
 
 This is not a direct comparison: that price is for one hand-soldered unit without
 the PCB's protection. The PCB order includes 5 assembled boards. For a single
-unit for personal use, the module-based option costs much less. The author's
-prototype has been working in their Astra H for more than two months, in
+unit for personal use, the module-based option costs much less. My
+prototype has been working in my Astra H for more than two months, in
 listen-only mode.
 
 ## Issues found

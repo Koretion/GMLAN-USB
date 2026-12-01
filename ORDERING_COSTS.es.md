@@ -66,7 +66,7 @@ y los materiales de montaje van aparte.
 No es una comparación directa: ese precio es para una unidad soldada a mano y sin
 las protecciones de la PCB. El pedido de la PCB incluye 5 placas montadas. Para
 una sola unidad de uso personal, la opción con módulos requiere gastar mucho
-menos. El prototipo del autor lleva más de dos meses funcionando en su Astra H,
+menos. Mi prototipo lleva más de dos meses funcionando en mi Astra H,
 en modo de solo escucha.
 
 ## Problemas encontrados

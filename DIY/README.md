@@ -6,11 +6,11 @@ This guide explains how to build an HS-CAN, MS-CAN and SW-CAN receiver from
 modules bought online, without having the GMLAN USB PCB made. It is based on the
 prototype used to listen to all three buses on an Opel Astra H.
 
-**Status as of 1 December 2026:** the author has been using the prototype in
-their Astra H for more than two months, powered at 5 V from a USB port on the
+**Status as of 1 December 2026:** I have been using the prototype in
+my Astra H for more than two months, powered at 5 V from a USB port on the
 TS10 head unit and in listen-only mode, without any problems. After moving
-MS-CAN `CS` to GPIO1 and installing the common firmware, they reported that all
-three buses worked in the car.
+MS-CAN `CS` to GPIO1 and installing the common firmware, I checked in the car
+that all three buses work.
 
 > **Experimental, listen-only build.** You will need to desolder SMD components.
 > Incorrect wiring can damage the modules, the USB host or the car. Do not use it
@@ -167,8 +167,8 @@ mount the SN65HVD230 on top of the MCP2515 module, insulate its underside.
 > | `TX` | 4 (`RxD`) | Data received from the car | **GPIO0** |
 > | `RX` | 1 (`TxD`) | Data that would be sent to the car | **3V3 through 10 kΩ** |
 
-On the prototype, **9.95 kΩ was
-measured between `RX` and 3V3**, as expected for a 10 kΩ resistor. Do not leave
+On my prototype, I measured
+**9.95 kΩ between `RX` and 3V3**, as expected for a 10 kΩ resistor. Do not leave
 any other wire connected to `RX`.
 
 **Powering `VIN` at 5 V has worked without problems in the prototype**, which has
@@ -269,7 +269,7 @@ its documentation and buses before connecting anything.
 
 ### Cable to the OBD connector
 
-The author used a **CAT6** cable between the OBD connector, located under the
+I used a **CAT6** cable between the OBD connector, located under the
 handbrake, and the glove box. It runs past the gear lever and up through the
 centre console. The prototype is in the glove box, connected to a USB port on the
 TS10.
@@ -289,7 +289,7 @@ TS10.
   multimeter, because the colours may differ.
 - Use **flexible (stranded)** cable: solid-core cable can break from vibration.
   Keep it as short as possible. It acts as a stub on the bus, and a long one can
-  cause errors, especially on HS-CAN. The installed length was not recorded.
+  cause errors, especially on HS-CAN. I did not write down the length I installed.
 - Leave the white/brown wire **disconnected at the OBD connector** and insulate
   both ends. If connected to pin 16, it will carry permanent 12 V without a fuse.
 - Secure the cable away from the handbrake and gear lever mechanisms, sharp
@@ -297,10 +297,9 @@ TS10.
 
 ### Power and first connection
 
-The build is powered through USB-C only; the author uses a USB port on the TS10.
-Do not connect the OBD 12 V supply to
-`VIN`, `5V` or `3V3`. Do not power the `5V` pin from another supply while USB is
-connected.
+The build is powered through USB-C only; I use a USB port on the TS10. Do not
+connect the OBD 12 V supply to `VIN`, `5V` or `3V3`. Do not power the `5V` pin
+from another supply while USB is connected.
 
 1. With the car parked, switched off and its buses asleep, measure between `CANH`
    and `CANL` on HS-CAN and MS-CAN. Each pair should read about 60 Ω.
@@ -337,29 +336,28 @@ Generate the SVG diagrams with `python DIY/generate_diagrams.py`.
 
 - The wiring, speeds and OBD pins come from the prototype and the version 1.0.1
   firmware used for testing.
-- The author has confirmed that the prototype works while installed in the car
-  and that:
-  - they removed `U1` from both MCP2515 modules and all the 120 Ω resistors;
-  - on `VCC SEL`, they removed the 5V resistor and bridged the 3V3 pads with
+- The prototype is installed and working in my car. To build it:
+  - I removed `U1` from both MCP2515 modules and all the 120 Ω resistors;
+  - on `VCC SEL`, I removed the 5V resistor and bridged the 3V3 pads with
     solder;
-  - `VIN` receives 5 V from the ESP32-C3 `5V` pin, powered by a USB port on the
+  - I connected `VIN` to the ESP32-C3 `5V` pin, powered by a USB port on the
     TS10;
-  - they used CAT6 cable between the OBD connector and the glove box.
-- **HS-CAN and MS-CAN transmit:** on 1 December, the author made these checks on
-  both SN65HVD230 modules and reported that all were correct: no continuity from
-  `TX` to MCP2515 pin 1, about 10 kΩ between `TX` and `3.3V`, and no 120 Ω
-  resistor between `CANH` and `CANL`. The exact values were not recorded.
-- **SW-CAN:** the author has confirmed that MIKROE `TX` goes to GPIO0, and that
-  `RX` goes to 3V3 through a resistor (**9.95 kΩ measured**), has no continuity to
-  GND and is not connected to any GPIO. An unused wire comes from that joint; on
-  the prototype, its connector is insulated with heat-shrink tubing. **Do not
-  copy it:** if it touched ground, the MIKROE could transmit on SW-CAN even with the firmware in
+  - I used CAT6 cable between the OBD connector and the glove box.
+- **HS-CAN and MS-CAN transmit:** on 1 December, I checked both SN65HVD230
+  modules and everything was correct: no continuity from `TX` to MCP2515 pin 1,
+  about 10 kΩ between `TX` and `3.3V`, and no 120 Ω resistor between `CANH` and
+  `CANL`. I did not write down the exact values.
+- **SW-CAN:** on my prototype, MIKROE `TX` goes to GPIO0. `RX` goes to 3V3
+  through a resistor (**I measured 9.95 kΩ**), has no continuity to GND and is
+  not connected to any GPIO. There is a wire at that joint that I do not use; I
+  insulated its connector with heat-shrink tubing. **Do not copy it:** if it
+  touched ground, the MIKROE could transmit on SW-CAN even with the firmware in
   listen-only mode.
 - Captures from 19 and 26 September, with the `TX` and `RX` wiring already
   corrected, confirmed that SW-CAN was being received.
-- The module layouts come from photos of the prototype and the products. **They
-  may differ between versions**, so carry out every continuity check. The
-  official MIKROE-4225 schematic could not be checked while preparing this guide.
+- I worked out the module layouts from photos of the prototype and the products. **They
+  may differ between versions**, so carry out every continuity check. I
+  could not check the official MIKROE-4225 schematic while preparing this guide.
 - [SN65HVD230 (TI)](https://www.ti.com/lit/ds/symlink/sn65hvd230.pdf)
 - [MCP2515 (Microchip)](https://www.microchip.com/en-us/product/mcp2515)
 - [NCV7356 (onsemi)](https://www.onsemi.com/pdf/datasheet/ncv7356-d.pdf)

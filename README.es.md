@@ -149,8 +149,8 @@ onsemi. Al retirar `JP3`, `TxD` queda sin excitación externa, pero el propio
 NCV7356 lo lleva al estado recesivo mediante su fuente de pull-up interna en
 modo normal; no hace falta otra resistencia de pull-up. El módulo comercial
 MIKROE-4225 emplea
-el mismo `NCV7356D1R2G`; el
-autor lo ha probado correctamente más de 20 veces en un Opel Astra H GTC. Esa
+el mismo `NCV7356D1R2G`; lo
+he probado correctamente más de 20 veces en mi Opel Astra H GTC. Esa
 experiencia valida el transceptor y el enlace SW-CAN en ese vehículo, pero no
 sustituye la validación del primer ensamblado de esta PCB.
 

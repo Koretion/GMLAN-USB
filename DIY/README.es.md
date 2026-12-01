@@ -6,11 +6,11 @@ Este manual explica cómo montar un receptor de HS-CAN, MS-CAN y SW-CAN con
 módulos comprados por internet, sin fabricar la PCB GMLAN USB. Está basado en el
 prototipo usado para escuchar los tres buses de un Opel Astra H.
 
-**Estado a 1 de diciembre de 2026:** el autor lleva más de dos meses usando el
-prototipo instalado en su Astra H, alimentado a 5 V desde un USB de la radio TS10
+**Estado a 1 de diciembre de 2026:** llevo más de dos meses usando el
+prototipo instalado en mi Astra H, alimentado a 5 V desde un USB de la radio TS10
 y en modo de solo escucha, sin ningún problema. Tras pasar `CS` de MS-CAN a GPIO1
-e instalar el firmware común, informó de que los tres buses funcionaban en el
-coche.
+e instalar el firmware común, he comprobado en el coche que los tres buses
+funcionan.
 
 > **Montaje experimental y de solo escucha.** Hay que desoldar componentes SMD.
 > Una conexión incorrecta puede dañar los módulos, el USB o el coche. No lo uses
@@ -168,7 +168,7 @@ Antes de soldar, comprueba que `TX` y `RX` tienen continuidad con los pines 1 y
 > | `TX` | 4 (`RxD`) | Datos recibidos del coche | **GPIO0** |
 > | `RX` | 1 (`TxD`) | Datos que se enviarían al coche | **3V3 con 10 kΩ** |
 
-En el prototipo se han medido **9,95 kΩ entre `RX` y 3V3**, lo esperado con una resistencia de 10 kΩ. No
+En mi prototipo medí **9,95 kΩ entre `RX` y 3V3**, lo esperado con una resistencia de 10 kΩ. No
 dejes ningún otro cable unido a `RX`.
 
 **Alimentar `VIN` a 5 V ha funcionado sin problemas en el prototipo**, que lleva
@@ -268,7 +268,7 @@ consulta su documentación y comprueba los buses antes de conectar nada.
 
 ### Cable hasta el OBD
 
-El autor usó un cable **CAT6** entre el OBD, situado debajo del freno de mano, y
+Yo usé un cable **CAT6** entre el OBD, situado debajo del freno de mano, y
 la guantera. El cable pasa por la zona de la palanca de cambios y sube por la
 consola central. El prototipo está en la guantera, conectado a un USB de la TS10.
 
@@ -287,8 +287,8 @@ consola central. El prototipo está en la guantera, conectado a un USB de la TS1
   el multímetro, porque los colores pueden cambiar.
 - Usa cable **flexible (multifilar)**: el rígido puede romperse con las
   vibraciones. Que sea lo más corto posible: funciona como una derivación del bus
-  y, si es largo, puede causar errores, sobre todo en HS-CAN. No se anotó la
-  longitud del cable instalado.
+  y, si es largo, puede causar errores, sobre todo en HS-CAN. No anoté la
+  longitud del cable que instalé.
 - Deja el hilo blanco/marrón **sin conectar en el OBD** y aísla sus dos extremos.
   Si lo unes al pin 16, llevará 12 V permanentes sin fusible.
 - Sujeta el cable lejos de los mecanismos del freno de mano y de la palanca,
@@ -296,9 +296,9 @@ consola central. El prototipo está en la guantera, conectado a un USB de la TS1
 
 ### Alimentación y primera conexión
 
-El montaje se alimenta solo por USB-C; el autor usa un USB de la TS10. No conectes los 12 V del OBD a `VIN`,
-`5V` ni `3V3`. Tampoco alimentes el pin `5V` con otra fuente mientras esté
-conectado el USB.
+El montaje se alimenta solo por USB-C; yo uso un USB de la TS10. No conectes los
+12 V del OBD a `VIN`, `5V` ni `3V3`. Tampoco alimentes el pin `5V` con otra
+fuente mientras esté conectado el USB.
 
 1. Con el coche estacionado, apagado y con los buses en reposo, mide `CANH` y
    `CANL` en HS-CAN y MS-CAN. Cada pareja debe marcar unos 60 Ω.
@@ -336,25 +336,25 @@ Los esquemas SVG se generan con `python DIY/generate_diagrams.py`.
 
 - El cableado, las velocidades y los pines OBD proceden del prototipo y del
   firmware 1.0.1 usado para las pruebas.
-- El autor ha confirmado que el prototipo funciona instalado en el coche y que:
-  - retiró `U1` de los dos MCP2515 y todas las resistencias de 120 Ω;
-  - en `VCC SEL`, quitó la resistencia de 5V y unió con estaño los pads de 3V3;
-  - `VIN` recibe 5 V del pin `5V` del ESP32-C3, alimentado por un USB de la TS10;
-  - usó cable CAT6 entre el OBD y la guantera.
-- **Transmisión en HS-CAN y MS-CAN:** el 1 de diciembre, el autor hizo estas
-  comprobaciones en los dos SN65HVD230 e indicó que todas eran correctas: `TX` sin
-  continuidad con el pin 1 del MCP2515, unos 10 kΩ entre `TX` y `3.3V`, y ninguna
-  resistencia de 120 Ω entre `CANH` y `CANL`. No se anotaron los valores exactos.
-- **SW-CAN:** el autor ha confirmado que `TX` del MIKROE va a GPIO0 y que `RX` va
-  a 3V3 por una resistencia (**9,95 kΩ medidos**), no tiene continuidad con GND y
-  no está conectado a ningún GPIO. De esa unión sale un cable sin usar; en el
-  prototipo, su conector está aislado con termorretráctil. **No lo
-  reproduzcas:** si tocara masa, el MIKROE podría transmitir en SW-CAN aunque el firmware esté en modo de solo escucha.
+- Tengo el prototipo instalado y funcionando en el coche. Para montarlo:
+  - retiré `U1` de los dos MCP2515 y todas las resistencias de 120 Ω;
+  - en `VCC SEL`, quité la resistencia de 5V y uní con estaño los pads de 3V3;
+  - conecté `VIN` al pin `5V` del ESP32-C3, alimentado por un USB de la TS10;
+  - usé cable CAT6 entre el OBD y la guantera.
+- **Transmisión en HS-CAN y MS-CAN:** el 1 de diciembre comprobé los dos
+  SN65HVD230 y todo estaba correcto: `TX` sin continuidad con el pin 1 del
+  MCP2515, unos 10 kΩ entre `TX` y `3.3V`, y ninguna resistencia de 120 Ω entre
+  `CANH` y `CANL`. No anoté los valores exactos.
+- **SW-CAN:** en mi prototipo, `TX` del MIKROE va a GPIO0. `RX` va a 3V3 por una
+  resistencia (**medí 9,95 kΩ**), no tiene continuidad con GND y no está
+  conectado a ningún GPIO. De esa unión sale un cable que no uso; aislé su
+  conector con termorretráctil. **No lo reproduzcas:** si tocara masa, el MIKROE
+  podría transmitir en SW-CAN aunque el firmware esté en modo de solo escucha.
 - Las capturas del 19 y 26 de septiembre, con la conexión de `TX` y `RX` ya
   corregida, confirmaron que se recibía SW-CAN.
-- La distribución de los módulos se ha obtenido de fotos del prototipo y de los
+- He sacado la distribución de los módulos de fotos del prototipo y de los
   productos. **Puede cambiar entre versiones**, por lo que hay que hacer todas
-  las comprobaciones de continuidad. No se ha podido consultar el esquema oficial
+  las comprobaciones de continuidad. No he podido consultar el esquema oficial
   del MIKROE-4225 al preparar este manual.
 - [SN65HVD230 (TI)](https://www.ti.com/lit/ds/symlink/sn65hvd230.pdf)
 - [MCP2515 (Microchip)](https://www.microchip.com/en-us/product/mcp2515)

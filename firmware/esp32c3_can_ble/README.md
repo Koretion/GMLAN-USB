@@ -7,11 +7,10 @@ and SW-CAN at the same time and sends the frames over USB or, when no program is
 reading from USB, over Bluetooth LE. The GMLAN USB PCB and the
 [module-based build](../../DIY/README.md) use the same pins.
 
-> **Testing:** on 1 December 2026, the author reported that all three buses
-> worked in an Opel Astra H using the module-based build. For the published
-> `.bin`, the same code was rebuilt without local computer paths. **That exact
-> file has not been tested on a board, and the firmware has not been tested on the
-> PCB yet.**
+> **Testing:** on 1 December 2026, I checked in my Opel Astra H that all three
+> buses work with the module-based build. For the published `.bin`, I rebuilt the
+> same code without local computer paths. **I have not tested that exact file on a
+> board, and I have not tested the firmware on the PCB yet.**
 
 ## Pins
 

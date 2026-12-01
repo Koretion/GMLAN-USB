@@ -7,11 +7,11 @@ SW-CAN a la vez y envía las tramas por USB o, si no hay ningún programa leyend
 el USB, por Bluetooth LE. Los mismos pines sirven para la PCB GMLAN USB y para el
 [montaje con módulos](../../DIY/README.es.md).
 
-> **Pruebas realizadas:** el 1 de diciembre de 2026, el autor informó de que los
-> tres buses funcionaban en un Opel Astra H con el montaje de módulos. Para
-> publicar el `.bin`, se volvió a compilar el mismo código sin rutas locales del
-> ordenador. **Ese archivo concreto no se ha probado en la placa, y el firmware
-> aún no se ha probado en la PCB.**
+> **Pruebas realizadas:** el 1 de diciembre de 2026 comprobé en mi Opel Astra H
+> que los tres buses funcionan con el montaje de módulos. Para publicar el
+> `.bin`, volví a compilar el mismo código sin rutas locales del ordenador. **No
+> he probado ese archivo concreto en una placa, y tampoco he probado aún el
+> firmware en la PCB.**
 
 ## Pines
 

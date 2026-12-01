@@ -89,7 +89,7 @@ The linked examples are not firmware that can be installed directly on this boar
 2. Follow the [assembly instructions](Assembly/README.md).
 3. Supply an ESP32-C3 SuperMini and plug it into P1/P2; it is excluded from the PCBA order.
 4. Install the [firmware](firmware/esp32c3_can_ble/README.md). Check that its speeds match your car, and use Astra H Launcher or another compatible program.
-5. Provide regulated **5 V**, a common ground and vehicle-specific wiring. **Never connect the 5V input directly to vehicle 12 V.** U6 boosts this input to a nominal 6.57 V `SW_VBAT` rail for U5. Before using SW-CAN, verify 5 V at the input and approximately 6.57 V at `SW_VBAT` under load, together with ripple and stability. The author has successfully tested the NCV7356-based MIKROE-4225 more than 20 times in an Opel Astra H GTC; that validates the transceiver/use case, not yet this complete PCB.
+5. Provide regulated **5 V**, a common ground and vehicle-specific wiring. **Never connect the 5V input directly to vehicle 12 V.** U6 boosts this input to a nominal 6.57 V `SW_VBAT` rail for U5. Before using SW-CAN, verify 5 V at the input and approximately 6.57 V at `SW_VBAT` under load, together with ripple and stability. I have successfully tested the NCV7356-based MIKROE-4225 more than 20 times in my Opel Astra H GTC; that validates the transceiver/use case, not yet this complete PCB.
 6. Assembly delivers JP1/JP2/JP3 closed with the three caps fitted, so they cannot get lost and transmission is enabled on HS/MS/SW. To force receive-only mode on a bus, park its cap on a single pin.
 7. Record model, year, engine/equipment, bus, bit rate, connection point, firmware version and verified functions.
 
