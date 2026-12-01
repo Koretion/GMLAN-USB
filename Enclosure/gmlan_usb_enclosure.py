@@ -811,12 +811,46 @@ def make_preview(base, lid):
     scene.render.resolution_y = 900
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
-    scene.render.filepath = os.path.join(ROOT, "GMLAN_USB_enclosure_preview.png")
+    # Rutas relativas: las absolutas que guarda Blender pueden incluir el nombre
+    # de usuario.
+    scene.render.filepath = "//GMLAN_USB_enclosure_preview.png"
+    scene.render.use_stamp_filename = False
+    scene.render.use_stamp_hostname = False
+    for screen in bpy.data.screens:
+        for area in screen.areas:
+            for space in area.spaces:
+                if space.type == "FILE_BROWSER" and space.params:
+                    # Blender no borra el resto del texto anterior: se
+                    # sobrescribe entero antes de asignar la ruta corta.
+                    space.params.directory = b"/" * 1024
+                    space.params.directory = b"//"
     scene.render.film_transparent = False
     scene.view_settings.look = "AgX - Medium High Contrast"
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "GMLAN_USB_enclosure.blend"))
     bpy.ops.render.render(write_still=True)
+    check_no_local_paths("GMLAN_USB_enclosure.blend",
+                         "GMLAN_USB_enclosure_preview.png")
+
+
+def check_no_local_paths(*names):
+    """Fail if an output contains this computer's home or project path."""
+    private = set()
+    for path in (os.path.expanduser("~"), ROOT):
+        # Sin la unidad, para detectar también restos parciales de la ruta.
+        path = os.path.splitdrive(os.path.normpath(path))[1].lstrip(os.sep)
+        for variant in (path, path.replace(os.sep, "/")):
+            private.add(variant.encode("utf-8").lower())
+    for name in names:
+        with open(os.path.join(ROOT, name), "rb") as source:
+            data = source.read()
+        if data.startswith(bytes.fromhex("28b52ffd")):  # .blend comprimido con Zstandard
+            import zstandard
+            data = zstandard.ZstdDecompressor().stream_reader(
+                data, read_across_frames=True).read()
+        data = data.lower()
+        if any(path in data for path in private):
+            raise RuntimeError(f"{name} contains a local path; do not publish it")
 
 
 def main():
