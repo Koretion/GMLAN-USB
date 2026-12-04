@@ -135,7 +135,7 @@ mount the SN65HVD230 on top of the MCP2515 module, insulate its underside.
 
    ![VCC SEL with solder on the 3V3 side and the 5V side open](images/vcc_sel.jpg)
 
-   *Prototype, with the board rotated: the solder bridge is on the 3V3 side.*
+   *Prototype: the solder bridge is on the 3V3 side (photo rotated and sharpened in software).*
 
 2. Check that the centre pad has continuity to the `3V3` pin, but not to `5V`.
    **Never bridge all three pads:** this would connect 5 V to 3.3 V and could

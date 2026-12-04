@@ -136,7 +136,7 @@ Antes de soldar, comprueba que `TX` y `RX` tienen continuidad con los pines 1 y
 
    ![VCC SEL con estaño en el lado de 3V3 y el lado de 5V libre](images/vcc_sel.jpg)
 
-   *Prototipo, con la placa girada: la unión de estaño está en el lado de 3V3.*
+   *Prototipo: la unión de estaño está en el lado de 3V3 (foto girada y enfocada por software).*
 
 2. Comprueba que el pad central tiene continuidad con el pin `3V3` y no con `5V`.
    **Nunca unas los tres pads:** conectarías 5 V con 3,3 V y podrías dañar el

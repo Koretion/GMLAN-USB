@@ -33,11 +33,13 @@ tests are recorded in the [Spanish hardware verification](HARDWARE_VERIFICATION_
 
 ## Board views
 
+![GMLAN USB 3D render with fitted components](GMLAN_USB_3D.png)
+
 | Top | Bottom |
 | --- | --- |
 | ![GMLAN USB top view](GMLAN_USB_Top.png) | ![GMLAN USB bottom view](GMLAN_USB_Bottom.png) |
 
-PCB renders without fitted components, not photographs of a tested assembly.
+KiCad renders of the design, not photographs of a tested assembly. Top and bottom 3D views with components are in [GMLAN_USB_3D_Top.png](GMLAN_USB_3D_Top.png) and [GMLAN_USB_3D_Bottom.png](GMLAN_USB_3D_Bottom.png).
 
 ## Purpose and hardware
 
@@ -105,6 +107,7 @@ No 120 Ω CAN termination resistors are fitted. Use the existing vehicle termina
 ├── HARDWARE_VERIFICATION_ES.md
 ├── GMLAN_USB_Top.png
 ├── GMLAN_USB_Bottom.png
+├── GMLAN_USB_3D.png / GMLAN_USB_3D_Top.png / GMLAN_USB_3D_Bottom.png
 ├── GMLAN_USB.kicad_sch / GMLAN_USB.kicad_pcb / GMLAN_USB.kicad_pro
 ├── generate_pcba_files.py / generate_manufacturing.py
 ├── compare_schematic_pcb.py / update_symbol_pin_types.py

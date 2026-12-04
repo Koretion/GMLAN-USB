@@ -38,11 +38,13 @@ faltan está en [Verificación eléctrica del hardware](HARDWARE_VERIFICATION_ES
 
 ## Vistas de la placa
 
+![Render 3D de GMLAN USB con los componentes montados](GMLAN_USB_3D.png)
+
 | Cara superior | Cara inferior |
 | --- | --- |
 | ![Cara superior de GMLAN USB](GMLAN_USB_Top.png) | ![Cara inferior de GMLAN USB](GMLAN_USB_Bottom.png) |
 
-Renders del diseño sin componentes montados, no fotografías de una unidad probada.
+Renders generados con KiCad a partir del diseño, no fotografías de una unidad probada. Las vistas 3D de cara superior e inferior con componentes están en [GMLAN_USB_3D_Top.png](GMLAN_USB_3D_Top.png) y [GMLAN_USB_3D_Bottom.png](GMLAN_USB_3D_Bottom.png).
 
 ## Para qué sirve
 
@@ -72,6 +74,7 @@ Los ejemplos enlazados no son firmware directamente instalable en esta placa. No
 ├── ESP32C3_ORIENTATION.md / HARDWARE_VERIFICATION_ES.md
 ├── GMLAN_USB_Top.png
 ├── GMLAN_USB_Bottom.png
+├── GMLAN_USB_3D.png / GMLAN_USB_3D_Top.png / GMLAN_USB_3D_Bottom.png
 ├── GMLAN_USB.kicad_sch / GMLAN_USB.kicad_pcb / GMLAN_USB.kicad_pro
 ├── generate_pcba_files.py / generate_manufacturing.py
 ├── compare_schematic_pcb.py / update_symbol_pin_types.py
