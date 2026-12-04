@@ -7,6 +7,7 @@
 [![MCU](https://img.shields.io/badge/MCU-ESP32--C3%20SuperMini-E7352C.svg?logo=espressif&logoColor=white)](ESP32C3_ORIENTATION.md)
 [![Buses](https://img.shields.io/badge/buses-HS--CAN%20%C2%B7%20MS--CAN%20%C2%B7%20SW--CAN-informational.svg)](#purpose-and-hardware)
 [![KiCad](https://img.shields.io/badge/KiCad-10-314CB0.svg?logo=kicad&logoColor=white)](GMLAN_USB.kicad_pro)
+[![Hackaday.io](https://img.shields.io/badge/Hackaday.io-project%20page-1A1A1A.svg?logo=hackaday&logoColor=white)](https://hackaday.io/project/207566-gmlan-usb-esp32-c3-cangmlan-interface)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-support%20the%20project-FF5E5B.svg?logo=ko-fi&logoColor=white)](https://ko-fi.com/koretion)
 
 Expansion board for an **ESP32-C3 SuperMini**, intended for developing a USB interface to **HS-CAN, MS-CAN and single-wire GMLAN (SW-CAN)**.
