@@ -125,9 +125,17 @@ Antes de soldar, comprueba que `TX` y `RX` tienen continuidad con los pines 1 y
 
 ![Selector VCC SEL y conexiones del MIKROE-4225](images/3_mikroe_4225_es.svg)
 
-> **Este cambio es imprescindible.** En la foto de producto consultada, `VCC SEL`
-> está en 5 V. Esa tensión puede llegar al pin `TX` a través de la resistencia
-> pull-up y dañar GPIO0.
+> **Este cambio es imprescindible.** De fábrica, `VCC SEL` viene en 5 V. Esa
+> tensión puede llegar al pin `TX` a través de la resistencia pull-up y dañar
+> GPIO0.
+
+![MIKROE-4225 de fábrica: resistencia de 0 Ω en el lado de 5V de VCC SEL](images/vcc_sel_stock.jpg)
+
+*Placa de fábrica: la resistencia marcada «0» une el pad central con el de 5V.*
+
+![Cambio en VCC SEL: quitar la resistencia del lado de 5V y unir con estaño el lado de 3V3](images/vcc_sel_change.jpg)
+
+*En rojo, la resistencia que hay que quitar. En verde, dónde va la unión de estaño: entre el pad de 3V3 y el central.*
 
 1. Retira la resistencia de 0 Ω que une el pad central de `VCC SEL` con el de 5V.
    Después, **une con estaño el pad central y el de 3V3**, como en el prototipo.
@@ -293,6 +301,20 @@ consola central. El prototipo está en la guantera, conectado a un USB de la TS1
   Si lo unes al pin 16, llevará 12 V permanentes sin fusible.
 - Sujeta el cable lejos de los mecanismos del freno de mano y de la palanca,
   de bordes cortantes y de los airbags y su cableado.
+- En el lado del OBD usé [este conector](https://es.aliexpress.com/item/1005010414496070.html)
+  para llevar el cable.
+
+### Compartir el OBD y el USB
+
+- Si usas un duplicador de OBD (yo uso [este](https://es.aliexpress.com/item/1005007095119325.html)) para conectar a la vez este montaje y un ELM327,
+  ten en cuenta que el duplicador no lleva el MS-CAN (pines 3 y 11). Tendrías que
+  sacarlo de los cables del CAN-Bus que van a la radio. Si todo va en el hueco de
+  la guantera, no hay problema: así lo tengo yo.
+- Uso un hub USB de 5 puertos para conectar todo a un mismo USB de la TS10. El hub
+  admite alimentación externa de 5 V. Al apagar el coche se apaga la TS10 y deja
+  de dar corriente a sus USB. Estoy valorando alimentar el hub con una power bank
+  para que la dashcam siga funcionando más tiempo, pero **no lo he probado**:
+  antes quiero estudiar los riesgos.
 
 ### Alimentación y primera conexión
 

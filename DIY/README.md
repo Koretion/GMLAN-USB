@@ -124,9 +124,16 @@ mount the SN65HVD230 on top of the MCP2515 module, insulate its underside.
 
 ![MIKROE-4225 VCC SEL selector and connections](images/3_mikroe_4225_en.svg)
 
-> **This change is essential.** In the product photo we checked, `VCC SEL` is set
-> to 5 V. That voltage can reach the `TX` pin through the pull-up resistor and
-> damage GPIO0.
+> **This change is essential.** From the factory, `VCC SEL` is set to 5 V. That
+> voltage can reach the `TX` pin through the pull-up resistor and damage GPIO0.
+
+![Stock MIKROE-4225: 0 Ω resistor on the 5V side of VCC SEL](images/vcc_sel_stock.jpg)
+
+*Stock board: the resistor marked "0" connects the centre pad to the 5V pad.*
+
+![VCC SEL change: remove the resistor on the 5V side and bridge the 3V3 side with solder](images/vcc_sel_change.jpg)
+
+*Red: the resistor to remove. Green: where the solder bridge goes, between the 3V3 pad and the centre pad.*
 
 1. Remove the 0 Ω resistor that connects the centre `VCC SEL` pad to the 5V pad.
    Then **bridge the centre and 3V3 pads with solder**, as on the prototype. You
@@ -294,6 +301,20 @@ TS10.
   both ends. If connected to pin 16, it will carry permanent 12 V without a fuse.
 - Secure the cable away from the handbrake and gear lever mechanisms, sharp
   edges, and the airbags and their wiring.
+- At the OBD end I used [this connector](https://es.aliexpress.com/item/1005010414496070.html)
+  to carry the cable.
+
+### Sharing the OBD port and the USB port
+
+- If you use an OBD splitter (I use [this one](https://es.aliexpress.com/item/1005007095119325.html)) to connect this build and an ELM327 at the same
+  time, note that the splitter does not carry MS-CAN (pins 3 and 11). You would
+  have to take it from the CAN-Bus wires going to the radio. If everything goes
+  in the glove box space, that is no problem: that is how mine is set up.
+- I use a 5-port USB hub to connect everything to a single TS10 USB port. The hub
+  accepts an external 5 V supply. When the car is switched off, the TS10 shuts
+  down and stops powering its USB ports. I am considering powering the hub from
+  a power bank so the dashcam keeps running longer, but **I have not tried it**:
+  I want to look at the risks first.
 
 ### Power and first connection
 
